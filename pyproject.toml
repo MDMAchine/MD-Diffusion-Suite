@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "md-diffusion-suite"
+version = "1.0.0"
+description = "Unified public collection of diffusion guiders, schedulers, and solvers for HOT-Step (Lua), C++20, and ComfyUI."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+    { name = "Alexander Allan (MDMAchine) - A&E Concepts" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+comfyui = ["torch>=2.1"]
+dev = ["pytest>=8.0", "torch>=2.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

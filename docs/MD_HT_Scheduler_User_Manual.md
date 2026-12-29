@@ -1,6 +1,6 @@
-# MD HT Scheduler — User Manual
+# MD HT Scheduler - User Manual
 ## MDMAchine | A&E Concepts | GPL v3
-### Plugin Version: V3 | Internal Version: v5.0
+### Version: v5.1
 
 ---
 

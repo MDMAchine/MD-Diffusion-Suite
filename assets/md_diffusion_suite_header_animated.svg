@@ -1,0 +1,222 @@
+<svg width="100%" viewBox="0 0 690 350" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>MD-Diffusion-Suite - Unified Guiders, Schedulers and Solvers - MDMAchine Audio</title>
+<desc>Tri-panel animated studio telemetry header showing Guiders vector field, Schedulers sigma curve, and Solvers trajectory convergence with glowing particles and scanline sweep</desc>
+
+<defs>
+  <!-- Glow Filters -->
+  <filter id="f-glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-line" x="-20%" y="-100%" width="140%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-title" x="-8%" y="-50%" width="116%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+    <feColorMatrix in="b" type="matrix"
+      values="0 0 0 0 0
+              0 0.58 0.92 0 0
+              0 0 0 0 0
+              0 0 0 0.85 0" result="tinted"/>
+    <feMerge><feMergeNode in="tinted"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-scan" x="-200%" y="0" width="500%" height="100%">
+    <feGaussianBlur stdDeviation="2.5 0"/>
+  </filter>
+
+  <!-- Gradients -->
+  <linearGradient id="g-bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#0c1220"/>
+    <stop offset="100%" stop-color="#070b12"/>
+  </linearGradient>
+  <linearGradient id="g-panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#0e1726" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="#080e18" stop-opacity="0.96"/>
+  </linearGradient>
+  <linearGradient id="g-scan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#00d4ff" stop-opacity="0.0"/>
+    <stop offset="25%"  stop-color="#00d4ff" stop-opacity="0.55"/>
+    <stop offset="75%"  stop-color="#00d4ff" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.0"/>
+  </linearGradient>
+  <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#00e5ff"/>
+    <stop offset="100%" stop-color="#3b82f6"/>
+  </linearGradient>
+  <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#00e5ff"/>
+    <stop offset="55%"  stop-color="#38bdf8"/>
+    <stop offset="100%" stop-color="#f59e0b"/>
+  </linearGradient>
+  <linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#22d3ee"/>
+    <stop offset="100%" stop-color="#10b981"/>
+  </linearGradient>
+</defs>
+
+<!-- Background -->
+<rect width="690" height="350" fill="url(#g-bg)"/>
+
+<!-- Subtle Engineering Gridlines -->
+<g stroke="#142235" stroke-width="0.5" opacity="0.75">
+  <line x1="0" y1="70"  x2="690" y2="70"/>
+  <line x1="0" y1="140" x2="690" y2="140"/>
+  <line x1="0" y1="210" x2="690" y2="210"/>
+  <line x1="0" y1="280" x2="690" y2="280"/>
+  <line x1="115" y1="0" x2="115" y2="350"/>
+  <line x1="230" y1="0" x2="230" y2="350"/>
+  <line x1="345" y1="0" x2="345" y2="350"/>
+  <line x1="460" y1="0" x2="460" y2="350"/>
+  <line x1="575" y1="0" x2="575" y2="350"/>
+</g>
+
+<!-- Horizontal Scanline Sweep Beam (SMIL loop) -->
+<rect x="-12" y="0" width="6" height="350" fill="url(#g-scan)" filter="url(#f-scan)">
+  <animate attributeName="x" values="-12;702" dur="5.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0.85;0.85;0" keyTimes="0;0.08;0.92;1" dur="5.5s" repeatCount="indefinite"/>
+</rect>
+
+<!-- Header Title + Subtitle -->
+<text x="345" y="36" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700"
+      letter-spacing="0.06em" fill="#e2f1ff" filter="url(#f-title)">MD-DIFFUSION-SUITE</text>
+<text x="345" y="54" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4b93e6"
+      letter-spacing="0.04em">Unified Guiders, Schedulers &amp; Solvers - Lua / C++20 / ComfyUI</text>
+
+<!-- ======================================================================
+     PANEL 1: GUIDERS (Vector Field & Orthogonal Projection)
+====================================================================== -->
+<g transform="translate(24, 72)">
+  <rect width="204" height="176" rx="6" fill="url(#g-panel)" stroke="#1b3048" stroke-width="1"/>
+  <text x="12" y="18" font-family="monospace" font-size="10" font-weight="700" fill="#00d8ff">01 // GUIDERS</text>
+  <text x="192" y="18" text-anchor="end" font-family="monospace" font-size="8.5" fill="#486884">20 ALGOS</text>
+  <line x1="12" y1="25" x2="192" y2="25" stroke="#16283c" stroke-width="0.8"/>
+
+  <!-- Vector field grid -->
+  <g stroke="#214260" stroke-width="1.1" stroke-linecap="round">
+    <line x1="28"  y1="52"  x2="44"  y2="46"/>
+    <line x1="72"  y1="52"  x2="90"  y2="50"/>
+    <line x1="118" y1="52"  x2="134" y2="58"/>
+    <line x1="162" y1="52"  x2="176" y2="62"/>
+
+    <line x1="28"  y1="96"  x2="46"  y2="92"/>
+    <line x1="72"  y1="96"  x2="92"  y2="96"/>
+    <line x1="118" y1="96"  x2="136" y2="98"/>
+    <line x1="162" y1="96"  x2="178" y2="94"/>
+
+    <line x1="28"  y1="140" x2="44"  y2="146"/>
+    <line x1="72"  y1="140" x2="90"  y2="142"/>
+    <line x1="118" y1="140" x2="134" y2="134"/>
+    <line x1="162" y1="140" x2="176" y2="128"/>
+  </g>
+
+  <!-- Orthogonal projection manifold ring -->
+  <circle cx="102" cy="98" r="34" fill="none" stroke="#00c8ff" stroke-width="0.9" stroke-dasharray="3,4" opacity="0.55">
+    <animateTransform attributeName="transform" type="rotate" from="0 102 98" to="360 102 98" dur="14s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Guided flow path -->
+  <path id="p-guider" d="M 24,138 C 56,120 76,72 102,98 C 128,124 148,74 182,56"
+        fill="none" stroke="url(#g-cyan)" stroke-width="2.1" stroke-linecap="round" filter="url(#f-line)"/>
+
+  <!-- Glowing particle on guider flow -->
+  <circle r="3.4" fill="#00f0ff" filter="url(#f-glow)">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 24,138 C 56,120 76,72 102,98 C 128,124 148,74 182,56"/>
+  </circle>
+
+  <text x="12" y="166" font-family="monospace" font-size="8.5" fill="#52728e">Clarity - APG V4 - Guardrail</text>
+</g>
+
+<!-- ======================================================================
+     PANEL 2: SCHEDULERS (HAP + TPT Sigma Curve)
+====================================================================== -->
+<g transform="translate(243, 72)">
+  <rect width="204" height="176" rx="6" fill="url(#g-panel)" stroke="#1b3048" stroke-width="1"/>
+  <text x="12" y="18" font-family="monospace" font-size="10" font-weight="700" fill="#38bdf8">02 // SCHEDULERS</text>
+  <text x="192" y="18" text-anchor="end" font-family="monospace" font-size="8.5" fill="#486884">19 ALGOS</text>
+  <line x1="12" y1="25" x2="192" y2="25" stroke="#16283c" stroke-width="0.8"/>
+
+  <!-- Axes -->
+  <line x1="22" y1="42"  x2="22"  y2="146" stroke="#243a52" stroke-width="0.9"/>
+  <line x1="22" y1="146" x2="186" y2="146" stroke="#243a52" stroke-width="0.9"/>
+
+  <!-- Phase transition gravity well zone -->
+  <rect x="78" y="42" width="44" height="104" fill="#38bdf8" opacity="0.08">
+    <animate attributeName="opacity" values="0.05;0.14;0.05" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <line x1="100" y1="42" x2="100" y2="146" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="3,4" opacity="0.65"/>
+
+  <!-- Linear baseline reference -->
+  <line x1="22" y1="46" x2="186" y2="146" stroke="#385168" stroke-width="0.9" stroke-dasharray="3,4" opacity="0.5"/>
+
+  <!-- HAP+TPT sigma curve -->
+  <path id="p-sched" d="M 22,46 C 54,50 76,78 100,98 C 124,118 150,140 186,146"
+        fill="none" stroke="url(#g-amber)" stroke-width="2.2" stroke-linecap="round" filter="url(#f-line)"/>
+
+  <!-- Glowing particle on sigma curve -->
+  <circle r="3.4" fill="#fbbf24" filter="url(#f-glow)">
+    <animateMotion dur="3.8s" repeatCount="indefinite" path="M 22,46 C 54,50 76,78 100,98 C 124,118 150,140 186,146"/>
+  </circle>
+
+  <text x="100" y="38" text-anchor="middle" font-family="monospace" font-size="8" fill="#5aa8d8">Tc well</text>
+  <text x="12" y="166" font-family="monospace" font-size="8.5" fill="#52728e">HT v5.1 - Noise Decay - Causal</text>
+</g>
+
+<!-- ======================================================================
+     PANEL 3: SOLVERS (Trajectory Convergence)
+====================================================================== -->
+<g transform="translate(462, 72)">
+  <rect width="204" height="176" rx="6" fill="url(#g-panel)" stroke="#1b3048" stroke-width="1"/>
+  <text x="12" y="18" font-family="monospace" font-size="10" font-weight="700" fill="#10b981">03 // SOLVERS</text>
+  <text x="192" y="18" text-anchor="end" font-family="monospace" font-size="8.5" fill="#486884">25 ALGOS</text>
+  <line x1="12" y1="25" x2="192" y2="25" stroke="#16283c" stroke-width="0.8"/>
+
+  <!-- Raw noisy trajectory -->
+  <path d="M 20,104 C 36,64 50,136 68,78 C 86,44 102,138 122,88 C 142,64 162,118 186,96"
+        fill="none" stroke="#e11d48" stroke-width="1.1" stroke-dasharray="3,4" opacity="0.45"/>
+
+  <!-- Stabilized solver convergence curve -->
+  <path id="p-solver" d="M 20,104 C 46,92 68,112 96,98 C 124,86 154,96 186,92"
+        fill="none" stroke="url(#g-emerald)" stroke-width="2.2" stroke-linecap="round" filter="url(#f-line)"/>
+
+  <!-- Convergence target pulse -->
+  <circle cx="186" cy="92" r="5" fill="none" stroke="#10b981" stroke-width="1.1" opacity="0.7">
+    <animate attributeName="r" values="3;8;3" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0.15;0.8" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Glowing particle on solver curve -->
+  <circle r="3.4" fill="#34d399" filter="url(#f-glow)">
+    <animateMotion dur="3.1s" repeatCount="indefinite" path="M 20,104 C 46,92 68,112 96,98 C 124,86 154,96 186,92"/>
+  </circle>
+
+  <text x="12" y="166" font-family="monospace" font-size="8.5" fill="#52728e">Confluence - STORM V4 - Anchor</text>
+</g>
+
+<!-- Footer Divider + Badges + Branding -->
+<line x1="24" y1="268" x2="666" y2="268" stroke="#1a2b3c" stroke-width="1"/>
+
+<g font-family="monospace" font-size="9" fill="#7aa0b8">
+  <rect x="24"  y="278" width="96"  height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="72"  y="291" text-anchor="middle">65 Lua Plugins</text>
+
+  <rect x="128" y="278" width="108" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="182" y="291" text-anchor="middle">5 C++20 Headers</text>
+
+  <rect x="244" y="278" width="108" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="298" y="291" text-anchor="middle">5 ComfyUI Nodes</text>
+
+  <rect x="360" y="278" width="96"  height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="408" y="291" text-anchor="middle">Zero-Alloc Lua</text>
+
+  <rect x="464" y="278" width="76"  height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="502" y="291" text-anchor="middle">GPL-3.0</text>
+
+  <rect x="548" y="278" width="118" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="607" y="291" text-anchor="middle">MDMAchine Audio</text>
+</g>
+
+<text x="345" y="328" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#3b566e">
+  MDMAchine Audio - A&amp;E Concepts 2026 - https://mdmachine.audio
+</text>
+</svg>
